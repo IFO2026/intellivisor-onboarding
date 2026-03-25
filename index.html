@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAR Onboarding Hub | Intellivisor Family Office & Compass RIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1C2E42;
+    --navy-light: #2A4060;
+    --gold: #C8A84B;
+    --gold-light: #E2C87A;
+    --gold-pale: #F5EDD5;
+    --teal: #1D6A6A;
+    --teal-light: #2A8F8F;
+    --teal-pale: #E0F0F0;
+    --offwhite: #F9F7F2;
+    --white: #FFFFFF;
+    --text-dark: #0D1B2A;
+    --text-mid: #3A4D5E;
+    --text-muted: #6B7D8E;
+    --border: #D8CEBB;
+    --border-light: #EDE8DC;
+    --step-complete: #1D6A6A;
+    --step-active: #C8A84B;
+    --step-pending: #C4C4C0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text-dark);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav-logo-mark {
+    width: 38px;
+    height: 38px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .nav-brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-brand-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+  }
+
+  .nav-brand-sub {
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 5rem 2.5rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(200,168,75,0.03) 60px,
+      rgba(200,168,75,0.03) 61px
+    );
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(200,168,75,0.15);
+    border: 1px solid rgba(200,168,75,0.4);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 3px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.6rem;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.1;
+    max-width: 760px;
+    margin: 0 auto 1.2rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 14px 32px;
+    border-radius: 5px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .hero-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .hero-cta .arrow {
+    font-size: 16px;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  /* SECTION SCAFFOLDING */
+  .section {
+    padding: 5rem 2.5rem;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+    line-height: 1.15;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-mid);
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border-light);
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  /* PROGRESS / ONBOARDING STEPS */
+  .steps-wrapper {
+    position: relative;
+    padding-left: 2px;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .step-item::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 44px;
+    bottom: -16px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .step-item:last-child::before { display: none; }
+
+  .step-marker {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-marker.complete {
+    background: var(--teal);
+    color: white;
+    border: 2px solid var(--teal);
+  }
+
+  .step-marker.active {
+    background: var(--gold);
+    color: var(--navy);
+    border: 2px solid var(--gold);
+  }
+
+  .step-marker.pending {
+    background: white;
+    color: var(--text-muted);
+    border: 2px solid var(--border);
+  }
+
+  .step-content {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    flex: 1;
+    transition: box-shadow 0.2s;
+  }
+
+  .step-content:hover {
+    box-shadow: 0 2px 16px rgba(13,27,42,0.07);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-dark);
+  }
+
+  .step-phase {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+
+  .phase-prep { background: var(--teal-pale); color: var(--teal); }
+  .phase-active { background: var(--gold-pale); color: #8A6A1A; }
+  .phase-go { background: #E6F0E6; color: #2D6A2D; }
+  .phase-follow { background: #F0E8F8; color: #5A2D82; }
+
+  .step-body {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .step-checklist {
+    list-style: none;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .step-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+
+  .step-checklist li::before {
+    content: '✓';
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  /* DOCUMENTS GRID */
+  .doc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .doc-card {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .doc-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 2px 14px rgba(200,168,75,0.12);
+    transform: translateY(-1px);
+  }
+
+  .doc-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .doc-icon.navy { background: rgba(13,27,42,0.08); }
+  .doc-icon.gold { background: var(--gold-pale); }
+  .doc-icon.teal { background: var(--teal-pale); }
+  .doc-icon.green { background: #E6F0E6; }
+
+  .doc-info { flex: 1; }
+
+  .doc-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+
+  .doc-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .doc-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-top: 8px;
+    display: inline-block;
+  }
+
+  .tag-required { background: #FDECEA; color: #B02020; }
+  .tag-training { background: var(--teal-pale); color: var(--teal); }
+  .tag-reference { background: var(--gold-pale); color: #8A6A1A; }
+
+  /* TEAM CARDS */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .team-card {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 1.4rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+
+  .team-card:hover {
+    box-shadow: 0 2px 16px rgba(13,27,42,0.07);
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .avatar.navy { background: var(--navy); color: var(--gold); }
+  .avatar.teal { background: var(--teal); color: white; }
+  .avatar.gold { background: var(--gold); color: var(--navy); }
+  .avatar.mid { background: var(--navy-mid); color: var(--gold-light); }
+  .avatar.schwab { background: #006FAD; color: white; }
+  .avatar.red { background: #8B2020; color: white; }
+
+  .team-info { flex: 1; }
+
+  .team-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+  }
+
+  .team-role {
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .team-scope {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .team-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .team-contact-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-mid);
+  }
+
+  .team-contact-line a {
+    color: var(--teal);
+    text-decoration: none;
+  }
+
+  .team-contact-line a:hover { text-decoration: underline; }
+
+  /* PLATFORMS */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .platform-card {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .platform-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .platform-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .platform-logo.schwab { background: #006FAD; color: white; font-size: 13px; font-family: 'DM Sans', sans-serif; }
+  .platform-logo.redblack { background: #8B2020; color: white; font-size: 12px; font-family: 'DM Sans', sans-serif; }
+
+  .platform-name {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text-dark);
+  }
+
+  .platform-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .platform-body {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .platform-steps {
+    list-style: none;
+    counter-reset: pstep;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .platform-steps li {
+    counter-increment: pstep;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .platform-steps li::before {
+    content: counter(pstep);
+    background: var(--navy);
+    color: var(--gold);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .platform-contact {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+
+  .platform-contact strong { color: var(--text-dark); }
+
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .team-grid { grid-template-columns: 1fr; }
+  }
+
+  /* SCROLL BEHAVIOR */
+  html { scroll-behavior: smooth; }
+  
+  /* SECTION ANCHORS */
+  .anchor { scroll-margin-top: 80px; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo-mark">IFO</div>
+    <div class="nav-brand-text">
+      <span class="nav-brand-main">Intellivisor Family Office</span>
+      <span class="nav-brand-sub">Compass RIA · Advisor Hub</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#onboarding">Onboarding Steps</a></li>
+    <li><a href="#documents">Documents</a></li>
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#team">Your Team</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <span class="nav-badge">New Advisor Portal</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Intellivisor Family Office × Compass Financial Management RIA</div>
+  <h1>Welcome to the<br><span>IAR Onboarding Hub</span></h1>
+  <p class="hero-sub">Everything you need to complete your transition to the Intellivisor platform and Compass RIA — in one place, in the right order.</p>
+  <a href="#onboarding" class="hero-cta">
+    Start Your Onboarding <span class="arrow">↓</span>
+  </a>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">5</div>
+      <div class="hero-stat-label">Onboarding Phases</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">~60s</div>
+      <div class="hero-stat-label">DocuSign Completion</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">1500+</div>
+      <div class="hero-stat-label">Tax Strategies Available</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label">Planning Pillars</div>
+    </div>
+  </div>
+</section>
+
+<!-- ONBOARDING STEPS -->
+<div class="anchor" id="onboarding"></div>
+<section class="section">
+  <div class="section-label">Your Roadmap</div>
+  <h2 class="section-title">Advisor Transition Checklist</h2>
+  <p class="section-desc">Follow these phases in order. Each step has been designed to minimize friction for your clients and get your practice fully operational on the Intellivisor platform as quickly as possible.</p>
+
+  <div class="alert-banner">
+    <span class="alert-icon">💡</span>
+    <span><strong>Key principle:</strong> Clients should never receive a DocuSign without context. Always send the pre-notification email first, call your top relationships personally, and be ready to walk them through signing while you're on the phone. This single practice dramatically improves completion rates.</span>
+  </div>
+
+  <div class="steps-wrapper">
+
+    <div class="step-item">
+      <div class="step-marker active">1</div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Phase 1 — Preparation (3–5 Days Before DocuSign)</span>
+          <span class="step-phase phase-prep">Prep</span>
+        </div>
+        <div class="step-body">
+          Get your materials and client list ready before anything goes out.
+          <ul class="step-checklist">
+            <li>Review the Client Communication Email Template (available below in Documents)</li>
+            <li>Review the Advisor Call Script and Client FAQ</li>
+            <li>Review the Advisor Training Guide — especially the 6 rules for DocuSign completion</li>
+            <li>Identify top clients who warrant personal phone calls</li>
+            <li>Confirm all client email addresses are current and accurate</li>
+            <li>Coordinate DocuSign distribution timing with Mark Williams (Operations)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-marker pending">2</div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Phase 2 — Client Pre-Communication (2–3 Days Before DocuSign)</span>
+          <span class="step-phase phase-active">Comms</span>
+        </div>
+        <div class="step-body">
+          Set the expectation before documents arrive — this eliminates confusion and speeds completion.
+          <ul class="step-checklist">
+            <li>Send the Client Pre-Notification Email to all affected clients</li>
+            <li>Call priority clients personally — top revenue, long-standing relationships, large account holders, tech-averse clients</li>
+            <li>Use the approved call script positioning: "upgrading my advisory platform to provide deeper tax, estate, and exit planning"</li>
+            <li>Emphasize: advisor relationship unchanged, no investment disruption, purely administrative</li>
+          </ul>
+          <div class="script-block" style="margin-top:1rem;">
+            <div class="script-label">Recommended Positioning Line — Memorize This</div>
+            <div class="script-text">"I'm upgrading my advisory platform so I can provide deeper tax, estate, and exit planning for clients. The DocuSign simply authorizes that transition. Nothing about our relationship changes."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-marker pending">3</div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Phase 3 — DocuSign Distribution (Day 0)</span>
+          <span class="step-phase phase-go">Launch</span>
+        </div>
+        <div class="step-body">
+          DocuSign goes out. Be ready for calls and monitor completions actively.
+          <ul class="step-checklist">
+            <li>Confirm DocuSign documents have been distributed (coordinate with Mark Williams)</li>
+            <li>Notify any assistant or operations support on your team</li>
+            <li>Monitor completion activity throughout the day</li>
+            <li>If a client calls with questions — use the Call Script FAQ to address concerns immediately</li>
+            <li>Offer to walk priority clients through signing while on the phone ("Do you have a moment to open it now?")</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-marker pending">4</div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Phase 4 — Same-Day Reinforcement (Optional)</span>
+          <span class="step-phase phase-active">Reinforce</span>
+        </div>
+        <div class="step-body">
+          A brief follow-up message on launch day can noticeably increase same-day completion.
+          <ul class="step-checklist">
+            <li>Send a short same-day confirmation to clients who haven't yet signed</li>
+            <li>Message: "Just a quick note to confirm you should have received the DocuSign. It only takes a minute to complete. Let me know if you have any questions."</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-marker pending">5</div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Phase 5 — 48-Hour Follow-Up & Platform Access</span>
+          <span class="step-phase phase-follow">Follow-Up</span>
+        </div>
+        <div class="step-body">
+          Close the loop on unsigned clients, then activate your full platform access.
+          <ul class="step-checklist">
+            <li>Send reminder email to any clients who remain unsigned after 48 hours</li>
+            <li>Reminder language: "Just checking to make sure you received the DocuSign transfer form. It should take less than a minute to complete."</li>
+            <li>Gain access to Intellivisor OS — contact Mark Williams for onboarding and training</li>
+            <li>Activate your Schwab Advisor Services account — contact Team 11 (877-716-6932)</li>
+            <li>Set up RedBlack Advisers access for portfolio management and reporting — contact Rob Keeler</li>
+            <li>Schedule your first advisory support session with Gabe Gabrielsen</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DOCUMENTS -->
+<div class="anchor" id="documents"></div>
+<section class="section">
+  <div class="section-label">Reference Library</div>
+  <h2 class="section-title">Key Documents & Downloads</h2>
+  <p class="section-desc">All essential documents for your client transition, compliance onboarding, and advisor training. Required documents must be reviewed before beginning client outreach.</p>
+
+  <div class="doc-grid">
+    <a class="doc-card" href="Transfer_Checklist_Intellivisor.docx" download="Transfer_Checklist_Intellivisor.docx">
+      <div class="doc-icon navy">📋</div>
+      <div class="doc-info">
+        <div class="doc-name">Transfer Checklist</div>
+        <div class="doc-desc">Full advisor rollout checklist and communication timeline — all 5 phases</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+          <div class="doc-tag tag-required">Required</div>
+          <span style="font-size:11px; color:var(--teal); font-weight:500;">↓ .docx</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="doc-card" href="One_Page_Advisor_Transfer_Script_IFO.docx" download="One_Page_Advisor_Transfer_Script_IFO.docx">
+      <div class="doc-icon gold">📞</div>
+      <div class="doc-info">
+        <div class="doc-name">Advisor Call Script</div>
+        <div class="doc-desc">One-page phone script for client calls before DocuSign is sent</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+          <div class="doc-tag tag-required">Required</div>
+          <span style="font-size:11px; color:var(--teal); font-weight:500;">↓ .docx</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="doc-card" href="Backoffice_Transfer_Email_IFO.docx" download="Backoffice_Transfer_Email_IFO.docx">
+      <div class="doc-icon teal">📧</div>
+      <div class="doc-info">
+        <div class="doc-name">Client Pre-Notification Email</div>
+        <div class="doc-desc">Customizable back-office transfer email template — send before DocuSign</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+          <div class="doc-tag tag-required">Required</div>
+          <span style="font-size:11px; color:var(--teal); font-weight:500;">↓ .docx</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="doc-card" href="Advisor_Training_Guide_IFO.docx" download="Advisor_Training_Guide_IFO.docx">
+      <div class="doc-icon navy">🎓</div>
+      <div class="doc-info">
+        <div class="doc-name">Advisor Training Guide</div>
+        <div class="doc-desc">6 rules for achieving high DocuSign completion rates with clients</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+          <div class="doc-tag tag-training">Training</div>
+          <span style="font-size:11px; color:var(--teal); font-weight:500;">↓ .docx</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="doc-card" href="IFOCompass_IMA___CRS_2025_-_Standard.pdf" download="IFOCompass_IMA_CRS_2025_Standard.pdf">
+      <div class="doc-icon gold">📄</div>
+      <div class="doc-info">
+        <div class="doc-name">IMA & Form CRS — Compass RIA</div>
+        <div class="doc-desc">Investment Management Agreement and Client Relationship Summary</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+          <div class="doc-tag tag-required">Required</div>
+          <span style="font-size:11px; color:var(--teal); font-weight:500;">↓ .pdf</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="doc-card" href="Firm_Onboarding_template___1___1_.xlsx" download="Firm_Onboarding_Template.xlsx">
+      <div class="doc-icon green">🏢</div>
+      <div class="doc-info">
+        <div class="doc-name">Firm Onboarding Template</div>
+        <div class="doc-desc">Onboarding data template for new advisors joining the platform</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+          <div class="doc-tag tag-required">Required</div>
+          <span style="font-size:11px; color:var(--teal); font-weight:500;">↓ .xlsx</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="doc-card" href="Organizational_Chart_with_IMO.pdf" download="Organizational_Chart_with_IMO.pdf">
+      <div class="doc-icon teal">🏛️</div>
+      <div class="doc-info">
+        <div class="doc-name">Org Chart — Intellivisor / IMO Structure</div>
+        <div class="doc-desc">Team hierarchy, roles, and Producers Prospect IMO relationship map</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+          <div class="doc-tag tag-reference">Reference</div>
+          <span style="font-size:11px; color:var(--teal); font-weight:500;">↓ .pdf</span>
+        </div>
+      </div>
+    </a>
+
+    <div class="doc-card" style="cursor:default; opacity:0.7;">
+      <div class="doc-icon navy">⚖️</div>
+      <div class="doc-info">
+        <div class="doc-name">DOL PTE 2020-02 Rollover Analysis</div>
+        <div class="doc-desc">Required rollover analysis form — complete with CCO signature for retirement account transfers</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+          <div class="doc-tag tag-required">Compliance</div>
+          <span style="font-size:11px; color:var(--text-muted); font-weight:500;">Included in IMA PDF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PLATFORMS -->
+<div class="anchor" id="platforms"></div>
+<section class="section">
+  <div class="section-label">Platform Access</div>
+  <h2 class="section-title">Schwab & RedBlack Setup Guide</h2>
+  <p class="section-desc">Two core platforms power your client accounts and portfolio operations. Set both up during Phase 5 of onboarding. Support contacts are listed below each guide.</p>
+
+  <div class="platform-grid">
+
+    <div class="platform-card">
+      <div class="platform-header">
+        <div class="platform-logo schwab">CS</div>
+        <div>
+          <div class="platform-name">Charles Schwab Advisor Services</div>
+          <div class="platform-subtitle">Client custody, account opening & digital onboarding</div>
+        </div>
+      </div>
+      <div class="platform-body">
+        <ol class="platform-steps">
+          <li>Contact Schwab Advisor Services Team 11 to initiate your advisor access setup</li>
+          <li>Complete digital client onboarding for all transitioning accounts</li>
+          <li>Submit required account paperwork through the Schwab portal</li>
+          <li>Verify custodial technology access and client account servicing tools</li>
+          <li>Confirm all account transfers are reflected and statements are generating correctly</li>
+        </ol>
+        <div class="platform-contact">
+          <span>📞</span>
+          <span><strong>Team 11 Support:</strong> 877-716-6932 · Mon–Fri, 8AM–6PM ET</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="platform-card">
+      <div class="platform-header">
+        <div class="platform-logo redblack">RB</div>
+        <div>
+          <div class="platform-name">RedBlack Advisers</div>
+          <div class="platform-subtitle">SMA portfolio access, trading & performance reporting</div>
+        </div>
+      </div>
+      <div class="platform-body">
+        <ol class="platform-steps">
+          <li>Reach out to Robert Keeler at RedBlack to establish your platform access credentials</li>
+          <li>Set up SMA portfolio access and review available model portfolios</li>
+          <li>Configure rebalancing and trading software preferences for your practice</li>
+          <li>Run a test performance report to confirm data is populating from Schwab</li>
+          <li>Review account aggregation setup and confirm all accounts are linked</li>
+        </ol>
+        <div class="platform-contact">
+          <span>✉️</span>
+          <span><strong>Rob Keeler:</strong> <a href="/cdn-cgi/l/email-protection#27554845094c42424b425567554243454b46444c54484153504655420944484a" style="color:var(--teal);"><span class="__cf_email__" data-cfemail="abd9c4c985c0cecec7ced9ebd9cecfc9c7cac8c0d8c4cddfdccad9ce85c8c4c6">[email&#160;protected]</span></a></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM DIRECTORY -->
+<div class="anchor" id="team"></div>
+<section class="section">
+  <div class="section-label">Who to Call</div>
+  <h2 class="section-title">Your Team Directory</h2>
+  <p class="section-desc">Every member of the Intellivisor leadership team has a specific lane. Reach out to the right person to get the fastest resolution.</p>
+
+  <div class="team-grid">
+
+    <div class="team-card">
+      <div class="avatar navy">BH</div>
+      <div class="team-info">
+        <div class="team-name">Bryce Hamilton</div>
+        <div class="team-role">Co-Founder · Head of Business Development</div>
+        <div class="team-scope">Marketing, sales initiatives, estate planning services, and business development.</div>
+        <div class="team-contacts">
+          <div class="team-contact-line">✉️ <a href="/cdn-cgi/l/email-protection#ec8e9e958f89ac858298898080859a859f839e8a83c28f8381"><span class="__cf_email__" data-cfemail="bfddcdc6dcdaffd6d1cbdad3d3d6c9d6ccd0cdd9d091dcd0d2">[email&#160;protected]</span></a></div>
+          <div class="team-contact-line">📞 215-901-7278</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="avatar teal">MW</div>
+      <div class="team-info">
+        <div class="team-name">Mark Williams</div>
+        <div class="team-role">Co-Founder · Head of Operations</div>
+        <div class="team-scope">Advisor onboarding & training, Intellivisor OS implementation, tax planning services, and operational support.</div>
+        <div class="team-contacts">
+          <div class="team-contact-line">✉️ <a href="/cdn-cgi/l/email-protection#b3ded2c1d8f3daddc7d6dfdfdac5dac0dcc1d5dc9dd0dcde"><span class="__cf_email__" data-cfemail="0e636f7c654e67607a6b62626778677d617c6861206d6163">[email&#160;protected]</span></a></div>
+          <div class="team-contact-line">📞 831-601-9969</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="avatar gold">GG</div>
+      <div class="team-info">
+        <div class="team-name">Chris "Gabe" Gabrielsen</div>
+        <div class="team-role">Co-Founder · Head of Wealth Advisory</div>
+        <div class="team-scope">Advisor sales support, client meetings, financial planning services, Intellivisor OS planning & portfolio management.</div>
+        <div class="team-contacts">
+          <div class="team-contact-line">✉️ <a href="/cdn-cgi/l/email-protection#1e797f7c7b5e77706a7b72727768776d716c7871307d7173"><span class="__cf_email__" data-cfemail="9afdfbf8ffdaf3f4eefff6f6f3ecf3e9f5e8fcf5b4f9f5f7">[email&#160;protected]</span></a></div>
+          <div class="team-contact-line">📞 201-259-6517</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="avatar mid">MR</div>
+      <div class="team-info">
+        <div class="team-name">Marc Rogers</div>
+        <div class="team-role">Co-Founder · Head of Producers Prospect IMO</div>
+        <div class="team-scope">Insurance services, advisor recruitment, distribution partnerships, Producers Prospect IMO coordination.</div>
+        <div class="team-contacts">
+          <div class="team-contact-line">✉️ <a href="/cdn-cgi/l/email-protection#7e130c11191b0c0d3e0e0c111a0b1d1b0c0d0e0c110d0e1b1d0a501d1113"><span class="__cf_email__" data-cfemail="cda0bfa2aaa8bfbe8dbdbfa2a9b8aea8bfbebdbfa2bebda8aeb9e3aea2a0">[email&#160;protected]</span></a></div>
+          <div class="team-contact-line">📞 916-217-6272</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="avatar navy">RH</div>
+      <div class="team-info">
+        <div class="team-name">Robert Harwood</div>
+        <div class="team-role">CIO & CTO · Advisor Coaching</div>
+        <div class="team-scope">Investment management, technology infrastructure, platform integrations, advisor coaching and support.</div>
+        <div class="team-contacts">
+          <div class="team-contact-line">✉️ <a href="/cdn-cgi/l/email-protection#512333393023263e3e3511363c30383d7f323e3c"><span class="__cf_email__" data-cfemail="1664747e77646179797256717b777f7a3875797b">[email&#160;protected]</span></a></div>
+          <div class="team-contact-line">📞 813-447-1967</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="avatar teal">MM</div>
+      <div class="team-info">
+        <div class="team-name">Matt Markowski</div>
+        <div class="team-role">CCO · Compliance & RIA Oversight</div>
+        <div class="team-scope">SEC registration, licensing, audits, and all compliance matters. Primary contact for regulatory questions.</div>
+        <div class="team-contacts">
+          <div class="team-contact-line">✉️ <a href="/cdn-cgi/l/email-protection#c2afa3b6b682afabacb4a7b1b6eca1adaf"><span class="__cf_email__" data-cfemail="ddb0bca9a99db0b4b3abb8aea9f3beb2b0">[email&#160;protected]</span></a></div>
+          <div class="team-contact-line">📞 813-597-6400</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="avatar schwab">CS</div>
+      <div class="team-info">
+        <div class="team-name">Charles Schwab — Team 11</div>
+        <div class="team-role">Client Onboarding & Custodial Services</div>
+        <div class="team-scope">Digital client onboarding, account paperwork, custodial technology, advisor service support.</div>
+        <div class="team-contacts">
+          <div class="team-contact-line">📞 877-716-6932 · Mon–Fri, 8AM–6PM ET</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="avatar red">RB</div>
+      <div class="team-info">
+        <div class="team-name">Robert Keeler — RedBlack Advisers</div>
+        <div class="team-role">Portfolio Access, Trading & Performance Reporting</div>
+        <div class="team-scope">SMA portfolio access, portfolio accounting, performance reporting, rebalancing and trading software.</div>
+        <div class="team-contacts">
+          <div class="team-contact-line">✉️ <a href="/cdn-cgi/l/email-protection#97e5f8f5b9fcf2f2fbf2e5d7e5f2f3f5fbf6f4fce4f8f1e3e0f6e5f2b9f4f8fa"><span class="__cf_email__" data-cfemail="0b79646925606e6e676e794b796e6f69676a686078646d7f7c6a796e25686466">[email&#160;protected]</span></a></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<div class="anchor" id="faq"></div>
+<section class="section">
+  <div class="section-label">Common Questions</div>
+  <h2 class="section-title">Advisor & Client FAQ</h2>
+  <p class="section-desc">The questions advisors and their clients ask most frequently during the transition — with compliant, ready-to-use language.</p>
+
+  <details>
+    <summary>Why is my advisor moving to a new platform?</summary>
+    <div class="faq-body">Your advisor is upgrading their advisory and planning platform to provide expanded services including more comprehensive financial planning, coordinated tax strategies, estate planning collaboration, and exit planning for highly appreciated assets such as businesses and real estate. This is a service enhancement, not a change in your advisory relationship.</div>
+  </details>
+
+  <details>
+    <summary>Will my investment strategy or account change?</summary>
+    <div class="faq-body">No changes will occur to your investment strategy unless you and your advisor decide together to make adjustments. Your account holdings, objectives, and advisor relationship remain exactly the same. This is purely an administrative transition of the back-office platform.</div>
+  </details>
+
+  <details>
+    <summary>Why do I need to sign a DocuSign?</summary>
+    <div class="faq-body">The DocuSign form authorizes the transition of your advisor's back-office support and advisory platform to Compass Financial Management LLC / Intellivisor Family Office. It is a standard administrative authorization required to move your account to the new operational infrastructure. The process takes under 60 seconds.</div>
+  </details>
+
+  <details>
+    <summary>Does my advisor change? Who do I call with questions?</summary>
+    <div class="faq-body">Your advisor remains exactly the same. Their contact information, relationship, and approach to managing your planning and strategy are unchanged. Only the back-office platform supporting your advisor has changed.</div>
+  </details>
+
+  <details>
+    <summary>What is Compass Financial Management LLC?</summary>
+    <div class="faq-body">Compass Financial Management LLC is an SEC-registered investment advisor (RIA) operating since 2012. Advisory services are provided under the oversight of CCO Matt Markowski and the Markowski Brothers Holding Corporation. Compass serves as the RIA backbone for Intellivisor Family Office advisors, providing compliance infrastructure, custodial relationships via Charles Schwab, and investment management oversight.</div>
+  </details>
+
+  <details>
+    <summary>What are the fee structures under Compass RIA?</summary>
+    <div class="faq-body">Compass charges an asset-based fee of 1.50% for accounts up to $1M, 1.30% for $1M–$3M, and 1.10% for accounts above $3M. Fees include a 0.50% platform fee and are billed quarterly in advance. Third-party money manager fees (0.25%–1.00%) may apply in addition to advisory fees when applicable. All fees are fully disclosed and negotiable.</div>
+  </details>
+
+  <details>
+    <summary>As a new advisor, what support do I have for client meetings?</summary>
+    <div class="faq-body">Gabe Gabrielsen (Head of Wealth Advisory) provides direct support for client meetings, financial planning services, and Intellivisor OS utilization. You can schedule advisory support sessions through Gabe at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="412620232401282f35242d2d283728322e33272e6f222e2c">[email&#160;protected]</a>. Robert Harwood (CIO/CTO) provides coaching support and investment guidance. For complex planning cases involving estate planning, Bryce Hamilton leads those engagements.</div>
+  </details>
+
+  <details>
+    <summary>What is Intellivisor OS and when do I get access?</summary>
+    <div class="faq-body">Intellivisor OS is the firm's proprietary advisor technology platform covering income planning, workflow automation, case design, meeting prep, practice analytics, and dashboards. Access and training are coordinated by Mark Williams (Operations) as part of Phase 5 onboarding. Advisors using the platform have reported recovering 40+ hours per month and generating significant incremental revenue through tax and estate planning services delivered through the OS.</div>
+  </details>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Intellivisor Family Office</div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.45); line-height:1.5;">Advisory services offered through Compass Financial Management LLC, an SEC Registered Investment Advisor. Markowski Brothers Holdin
